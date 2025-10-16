@@ -19,6 +19,7 @@ import { useNavigation, NavigationProp } from '@react-navigation/native';
 type RootStackParamList = {
   Login: undefined;
   Signup: undefined;
+  Main: undefined;
 };
 
 // Loosen type to avoid vector icon mismatch
@@ -60,6 +61,10 @@ const LoginScreen: React.FC = () => {
     navigation.navigate('Signup');
   };
 
+  const handleMain = () => {
+    navigation.navigate('Main');
+  };
+
   return (
     <View style={styles.container}>
       <Image
@@ -81,7 +86,9 @@ const LoginScreen: React.FC = () => {
       <Text style={styles.forgotText}>Forgot your password?</Text>
 
       <View style={styles.signInContainer}>
-        <Text style={styles.signInText}>Sign In</Text>
+        <TouchableOpacity onPress={handleMain}>
+          <Text style={styles.signInText}>Sign In</Text>
+        </TouchableOpacity>
         <LinearGradient
           colors={['#F97794', '#623AA2']}
           style={styles.linearGradient}
